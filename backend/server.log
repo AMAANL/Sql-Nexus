@@ -164,3 +164,22 @@ INFO:     127.0.0.1:52419 - "GET /history HTTP/1.1" 200 OK
 INFO:     127.0.0.1:52423 - "GET /reports HTTP/1.1" 200 OK
 INFO:     127.0.0.1:52419 - "GET /history HTTP/1.1" 200 OK
 INFO:     127.0.0.1:52423 - "GET /reports HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52447 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52445 - "GET /schema HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52452 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52445 - "GET /schema HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52448 - "POST /query/build HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:52450 - "POST /query/build HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:52456 - "POST /query/build HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:52459 - "GET /schema HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52459 - "GET /schema HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52459 - "GET /schema HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52464 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52459 - "GET /schema HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52464 - "GET /datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52465 - "POST /query/build HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:52462 - "POST /query/build HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:52467 - "GET /history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52469 - "GET /reports HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52471 - "GET /history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52469 - "GET /reports HTTP/1.1" 200 OK

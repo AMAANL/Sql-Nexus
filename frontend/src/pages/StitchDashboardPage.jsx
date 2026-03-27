@@ -117,11 +117,11 @@ export default function StitchDashboardPage({ onNavigate, onOpenBuilder }) {
                   <tbody className="divide-y divide-white/[0.02]">
                     {history.slice(0, 4).map((item) => (
                       <tr key={item.id} className="hover:bg-white/[0.02] transition-colors group">
-                        <td className="px-8 py-6">
+                        <td className="px-4 py-6 whitespace-nowrap">
                           <div className="text-sm font-bold text-white group-hover:text-blue-400 transition-colors uppercase tracking-tight">Query Executed</div>
                           <div className="text-[10px] text-zinc-500 uppercase font-bold tracking-widest mt-1">{item.query_config.base_table}</div>
                         </td>
-                        <td className="px-8 py-6">
+                        <td className="px-4 py-6 whitespace-nowrap">
                           <span className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest border ${
                             item.risk_level === "HIGH" ? "bg-red-500/10 text-red-400 border-red-500/20" : item.risk_level === "MEDIUM" ? "bg-amber-500/10 text-amber-400 border-amber-500/20" : "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
                           }`}>
@@ -131,8 +131,8 @@ export default function StitchDashboardPage({ onNavigate, onOpenBuilder }) {
                             {item.risk_level} Risk
                           </span>
                         </td>
-                        <td className="px-8 py-6 text-sm font-mono text-zinc-400">{(item.execution_time * 1000).toFixed(0)}ms</td>
-                        <td className="px-8 py-6 text-[10px] font-bold text-zinc-500 text-right uppercase tracking-widest">{new Date(item.created_at).toLocaleTimeString()}</td>
+                        <td className="px-4 py-6 text-sm font-mono text-zinc-400 whitespace-nowrap">{(item.execution_time * 1000).toFixed(0)}ms</td>
+                        <td className="px-4 py-6 text-[10px] font-bold text-zinc-500 text-right uppercase tracking-widest whitespace-nowrap">{new Date(item.created_at).toLocaleTimeString()}</td>
                       </tr>
                     ))}
                   </tbody>
