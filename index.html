@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus | Build the Future</title>
+  <meta name="description" content="A premium experience to supercharge your workflow.">
+  <link rel="stylesheet" href="./style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; margin: 0; padding: 0; overflow-x: hidden; }
+    h1, h2, .logo { font-family: 'Outfit', sans-serif; }
+    
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .fade-in {
+      animation: fadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+    }
+    
+    .delay-1 { animation-delay: 0.2s; }
+    .delay-2 { animation-delay: 0.4s; }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    button:active { transform: scale(0.95); }
+    
+    .cursor-glow {
+      position: fixed;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: -1;
+      transform: translate(-50%, -50%);
+      transition: width 0.3s, height 0.3s;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255, 255, 255, 0.5);
+      animation: bounce 2s infinite;
+      cursor: pointer;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+      40% { transform: translateY(-15px) translateX(-50%); }
+      60% { transform: translateY(-7px) translateX(-50%); }
+    }
+
+    .features-section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 4rem 2rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1000px;
+      width: 100%;
+      margin-top: 4rem;
+    }
+
+    .feature-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 2.5rem;
+      border-radius: 24px;
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(59, 130, 246, 0.3);
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="cursor-glow" id="glow"></div>
+  
+  <nav class="fade-in">
+    <div class="logo">Nexus</div>
+  </nav>
+
+  <main class="hero" id="home">
+    <h1 class="fade-in delay-1">Create the <br/><span class="highlight">Impossible</span></h1>
+    <p class="subtitle fade-in delay-2">Experience a cutting-edge environment designed for visionaries. Minimal, fast, and remarkably powerful.</p>
+    <div class="btn-container fade-in delay-2" style="animation-delay: 0.6s">
+      <button onclick="enterSystem()">Launch Console</button>
+    </div>
+    
+    <div class="scroll-indicator fade-in" style="animation-delay: 1.5s" onclick="document.getElementById('features').scrollIntoView({ behavior: 'smooth' })">
+      <span class="material-symbols-outlined" style="font-size: 32px">expand_more</span>
+    </div>
+  </main>
+
+  <section class="features-section" id="features">
+    <h2 style="font-size: 3rem; font-weight: 800; letter-spacing: -1px; text-align: center;">Next-Gen <span class="highlight">Capabilities</span></h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="material-symbols-outlined highlight" style="font-size: 36px; margin-bottom: 1rem;">auto_awesome</span>
+        <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; font-family: 'Outfit';">Neural Synthesis</h3>
+        <p style="color: #a1a1aa; line-height: 1.6;">Translate plain language into complex relational queries instantly.</p>
+      </div>
+      <div class="feature-card">
+        <span class="material-symbols-outlined highlight" style="font-size: 36px; margin-bottom: 1rem;">speed</span>
+        <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; font-family: 'Outfit';">Sub-millisecond Latency</h3>
+        <p style="color: #a1a1aa; line-height: 1.6;">Engineered for extreme performance with lightweight, optimized runtimes.</p>
+      </div>
+      <div class="feature-card">
+        <span class="material-symbols-outlined highlight" style="font-size: 36px; margin-bottom: 1rem;">hub</span>
+        <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; font-family: 'Outfit';">Logical Mesh</h3>
+        <p style="color: #a1a1aa; line-height: 1.6;">Visualize data relationships in real-time through the Research Lab node mapper.</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Cursor glow logic
+    const glow = document.getElementById('glow');
+    document.addEventListener('mousemove', (e) => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+
+    // Enter system logic
+    function enterSystem() {
+      document.body.style.transition = 'opacity 0.5s ease';
+      document.body.style.opacity = '0';
+      setTimeout(() => {
+        window.location.href = 'http://localhost:5173/';
+      }, 500);
+    }
+
+    // Three.js background animation
+    const canvas = document.querySelector('#bg-canvas');
+    const scene = new THREE.Scene();
+    
+    // Performance: Fast camera and renderer config
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 100);
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false });
+    
+    // Cap pixel ratio to max 2 for performance, 1 on lower-end devices
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    // Create particles
+    const particlesGeometry = new THREE.BufferGeometry();
+    const particlesCount = 800; // Low count to avoid lag
+    const posArray = new Float32Array(particlesCount * 3);
+
+    for(let i = 0; i < particlesCount * 3; i++) {
+      posArray[i] = (Math.random() - 0.5) * 10;
+    }
+    particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+
+    // Fast points material (avoiding complex shaders or textures)
+    const material = new THREE.PointsMaterial({
+      size: 0.015,
+      color: 0x8b5cf6, // Secondary purple accent
+      transparent: true,
+      opacity: 0.6,
+      blending: THREE.AdditiveBlending
+    });
+
+    const particlesMesh = new THREE.Points(particlesGeometry, material);
+    scene.add(particlesMesh);
+
+    camera.position.z = 3;
+
+    // Mouse tracking for parallax
+    let mouseX = 0; let mouseY = 0;
+    let targetX = 0; let targetY = 0;
+    const windowHalfX = window.innerWidth / 2;
+    const windowHalfY = window.innerHeight / 2;
+
+    document.addEventListener('mousemove', (event) => {
+      mouseX = (event.clientX - windowHalfX);
+      mouseY = (event.clientY - windowHalfY);
+    });
+
+    // Scroll animation tracking
+    let scrollY = window.scrollY;
+    document.addEventListener('scroll', () => {
+      scrollY = window.scrollY;
+    });
+
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const elapsedTime = clock.getElapsedTime();
+
+      // Base rotation
+      particlesMesh.rotation.y = elapsedTime * 0.05;
+      
+      // Target based on mouse
+      targetX = mouseX * 0.001;
+      targetY = mouseY * 0.001;
+      
+      // Smooth interpolation for mouse movement
+      particlesMesh.rotation.x += 0.05 * (targetY - particlesMesh.rotation.x);
+      particlesMesh.rotation.y += 0.05 * (targetX - particlesMesh.rotation.y);
+      
+      // Scroll animation: Moves the particles and subtly scales them
+      camera.position.y = -scrollY * 0.001;
+      particlesMesh.scale.set(1 + (scrollY * 0.0005), 1 + (scrollY * 0.0005), 1);
+
+      renderer.render(scene, camera);
+    }
+    
+    // Start animation loop
+    animate();
+
+    // Handle resize efficiently
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>

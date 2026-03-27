@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-main: #09090b;
+    --surface-low: rgba(255, 255, 255, 0.02);
+    --surface-mid: rgba(255, 255, 255, 0.05);
+    --surface-high: rgba(255, 255, 255, 0.1);
+    --border-dim: rgba(255, 255, 255, 0.08);
+    --text-primary: #fafafa;
+    --text-secondary: #a1a1aa;
+    --primary-accent: #3b82f6;
+    --secondary-accent: #8b5cf6;
+  }
+
+  body {
+    @apply antialiased text-white selection:bg-blue-500/30;
+    background: radial-gradient(circle at 50% 0%, #18181b 0%, #09090b 100%);
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply backdrop-blur-xl border transition-all duration-300;
+    background: var(--surface-low);
+    border-color: var(--border-dim);
+  }
+  
+  .glass-card:hover {
+    @apply border-white/20;
+    background: var(--surface-mid);
+    transform: translateY(-2px);
+  }
+
+  .nav-btn-active {
+    @apply bg-white/10 text-white shadow-[0_0_20px_rgba(255,255,255,0.05)];
+  }
+
+  .accent-gradient-text {
+    @apply bg-gradient-to-r from-blue-400 to-violet-400 bg-clip-text text-transparent;
+  }
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  vertical-align: middle;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full hover:bg-white/20 transition-colors;
+}
